@@ -1,26 +1,33 @@
+ <div align="center">
+
+<img src="Images/Knifed_Logo.png" width="420" alt="Knifed Client Logo">
+
 # Knifed Client
 
 **A customizable Minecraft Java client built with Fabric.**
 
-Knifed Client is an open-source Minecraft client focused on customization, optimizations, and a easier experience.
+</div>
 
-Our goal is to create a lightweight, customizable client with helpful features.
+---
+
+Knifed Client is an open-source Minecraft client focused on customization, optimizations, and an easier gameplay experience.
+
+Our goal is to create a lightweight, customizable client with useful features and a clean user interface.
 
 ## Current Development
-
-<image-placeholder></image-placeholder>
 
 **Version:** 1.0.0 (Development)  
 **Minecraft:** 26.4  
 **Mod Loader:** Fabric  
 **Java:** 25
 
-### Planned Features
+## Planned Features
 
 - [ ] Custom Knifed HUD
 - [ ] Custom ClickGUI
 - [ ] Right Shift menu keybind
 - [ ] Configurable HUD elements
+- [ ] Draggable HUD elements
 - [ ] Customizable interface colors
 - [ ] Persistent settings
 - [ ] Multiple Minecraft version support
@@ -35,12 +42,12 @@ For now, this repository is intended for development and testing.
 
 ## Building from Source
 
-Requirements:
+### Requirements
+
 - Java JDK 25
 - IntelliJ IDEA (recommended)
-- Gradle
 
-Clone the repository:
+### Clone the repository
 
 ```bash
 git clone https://github.com/Kn1fu/Knifed-Client.git
@@ -48,17 +55,23 @@ git clone https://github.com/Kn1fu/Knifed-Client.git
 
 Open the project in IntelliJ IDEA and allow Gradle to synchronize.
 
-Build the client:
+### Build the client
+
+Windows:
+
+```powershell
+.\gradlew.bat build
+```
+
+Linux / macOS:
 
 ```bash
 ./gradlew build
 ```
 
-On Windows:
+The compiled JAR will be available in:
 
-```powershell
-.\gradlew.bat build
-```
+`build/libs/`
 
 ## License
 
@@ -68,9 +81,14 @@ See [LICENSE](LICENSE) for details.
 
 ## Links
 
-- GitHub: https://github.com/Kn1fu/Knifed-Client
+- [GitHub Repository](https://github.com/Kn1fu/Knifed-Client)
 
 ---
 
-**Knifed Client**  
-Created by Kn1fu.
+<div align="center">
+
+**Knifed Client**
+
+Created by [Kn1fu](https://github.com/Kn1fu)
+
+</div>

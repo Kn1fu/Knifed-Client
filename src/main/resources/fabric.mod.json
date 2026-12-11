@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "knifed",
+  "version": "${version}",
+  "name": "Knifed Client",
+  "description": "An emerald-and-earth themed Minecraft client mod.",
+  "authors": ["Kn1fu"],
+  "license": "Apache-2.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.knifed.client.KnifedClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
+    "java": ">=25",
+    "fabric-api": ">=0.169.3"
+  }
+}

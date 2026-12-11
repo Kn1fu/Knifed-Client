@@ -1,99 +1,78 @@
 # Knifed Client
 
-> A fast, clean, and fully customizable client with a modern UI, profiles, and a module system.
+> A lightweight Fabric client for Minecraft 26.4 with a clean green UI.
 
-<!-- Replace the badges' paths/names with your real ones -->
-![version](https://img.shields.io/badge/version-0.1.0-1ea16d) ![license](https://img.shields.io/badge/license-MIT-2f7559) ![status](https://img.shields.io/badge/status-active-225e46)
+![Minecraft](https://img.shields.io/badge/minecraft-26.4-1ea16d) ![Loader](https://img.shields.io/badge/fabric--loader-0.20.1-2f7559) ![Java](https://img.shields.io/badge/java-25-225e46) ![Version](https://img.shields.io/badge/version-0.1.0-1ea16d)
 
-![Knifed Client preview](docs/screenshots/main.png)
-<!-- GIF: docs/screenshots/demo.gif -->
+<!-- Put a real screenshot in /Images and update this path -->
+![Knifed Client preview](Images/preview.png)
 
 ## Features
 
-- **Redesigned UI**: sidebar navigation, card-based module grid, and a detail panel for quick tweaks
-- **Module system**: toggle, search, and categorize modules in one place
-- **Profiles**: save and swap full configurations in one click
-- **Command palette**: press `Ctrl + K` to jump anywhere or toggle anything
-- **Keybind manager**: bind any module or profile to a key
-- **Theme engine**: ships with the Knife Green theme, with custom accent colors
-- **Import / export**: share configs as a single JSON file
-- **Lightweight**: low overhead and fast startup
+<!-- Keep only what the client really does. Suggested format: -->
+- **Modules**: toggle features from an in-game menu
+- **Keybinds**: bind modules to keys
+- **Themed UI**: green palette (`#1ea16d`, `#2f7559`, `#225e46`)
+- **Fabric-native**: built on Fabric Loader and Fabric API, no extra launchers
+
+## Requirements
+
+| Requirement | Version |
+|---|---|
+| Minecraft | 26.4 |
+| Fabric Loader | 0.20.1 or newer |
+| Fabric API | 0.169.3+26.4 |
+| Java | 25 |
 
 ## Install
 
-### Requirements
-- A supported runtime (fill in: e.g. Java 17+ / Node 18+ / .NET 8)
-- Git
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.4.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) and put it in your `mods` folder.
+3. Download `knifed-client-0.1.0.jar` from [Releases](../../releases) and put it in the same `mods` folder.
+4. Launch the Fabric profile.
 
-### From a release
-1. Download the latest build from the [Releases](../../releases) page.
-2. Place it in your target folder (fill in).
-3. Launch it.
+## Build from source
 
-### From source
 ```bash
 git clone https://github.com/Kn1fu/Knifed-Client.git
 cd Knifed-Client
-# build command (fill in), e.g.
-# ./gradlew build   |   npm install && npm run build
+./gradlew build          # Windows: gradlew.bat build
+```
+
+The jar is written to `build/libs/`. Use the file **without** the `-sources` suffix.
+
+Run a dev client:
+
+```bash
+./gradlew runClient
 ```
 
 ## Quick start
 
-1. Launch the client.
-2. Open the **Modules** tab and toggle what you need.
-3. Click a module to adjust its settings in the side panel.
-4. Save everything as a **Profile** so you can switch setups later.
+1. Join a world or server.
+2. Open the client menu (key: see in-game controls).
+3. Toggle a module and adjust its settings.
+4. Bind it to a key if you want a shortcut.
 
-## Usage
-
-| Action | How |
-|---|---|
-| Open the menu | `Right Shift` (configurable) |
-| Command palette | `Ctrl + K` |
-| Toggle a module | Click its card, or use its keybind |
-| Switch profile | Profiles tab, or `/profile <name>` |
-| Export config | Settings → Export |
+## Project layout
 
 ```text
-/profile load pvp
-/bind <module> <key>
-/theme set knife-green
+src/main/        client source and resources
+Images/          screenshots and assets
+build.gradle     Fabric Loom build
+gradle.properties  versions (Minecraft, loader, Fabric API)
 ```
 
-## Configuration
-
-Config lives in `config/knifed/` (adjust to your real path):
-
-```json
-{
-  "theme": "knife-green",
-  "accent": "#1ea16d",
-  "menuKey": "RIGHT_SHIFT",
-  "activeProfile": "default",
-  "ui": { "compact": false, "animations": true }
-}
-```
-
-## Theme palette
-
-| Role | Color |
-|---|---|
-| Accent | `#1ea16d` |
-| Primary | `#2f7559` |
-| Deep | `#225e46` |
-| Surface | `#121614` |
-| Highlight | `#cfa887` |
+To target another Minecraft version, change `minecraft_version`, `loader_version` and `fabric_api_version` in `gradle.properties`.
 
 ## Contributing
 
 1. Fork the repo and create a branch: `git checkout -b feature/my-change`
-2. Make your change and add tests where it makes sense
-3. Follow the existing code style
-4. Open a pull request describing what and why
+2. Make your change and run `./gradlew build`
+3. Open a pull request describing what changed and why
 
-Bug reports and feature ideas are welcome in [Issues](../../issues).
+Bug reports and ideas go in [Issues](../../issues).
 
 ## License
 
-Released under the MIT License. See [LICENSE](LICENSE). (Change this if you use a different license.)
+See [LICENSE](LICENSE).

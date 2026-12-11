@@ -1,94 +1,32 @@
- <div align="center">
+# Knifed Client — Minecraft 26.4 starter
 
-<img src="Images/Knifed_Logo.png" width="420" alt="Knifed Client Logo">
+A Fabric client-mod foundation for Knifed, using an emerald/forest/earth palette inspired by the owner's Minecraft skin.
 
-# Knifed Client
+## Verified target toolchain (10 Dec 2026)
+- Minecraft Java Edition 26.4
+- Java 25+
+- Fabric Loader 0.20.1
+- Fabric Loom 1.19-SNAPSHOT
+- Gradle 9.8
+- Fabric API 0.169.3+26.4
 
-**A customizable Minecraft Java client built with Fabric.**
+Minecraft 26.1+ ships unobfuscated code, so this project uses Mojang's names and does not configure Yarn mappings.
 
-</div>
+## Build
+1. Install JDK 25 and Gradle 9.8.
+2. From this folder, run `gradle wrapper --gradle-version 9.8`.
+3. Run `gradlew.bat build` on Windows (or `./gradlew build` on macOS/Linux).
+4. The mod JAR will be in `build/libs/`.
 
----
+## Current implementation
+- Fabric client entrypoint
+- Centralized Knifed skin-inspired color palette
+- Mod metadata for Minecraft 26.4
 
-Knifed Client is an open-source Minecraft client focused on customization, optimizations, and an easier gameplay experience.
+## Next milestones
+1. Register a Right Shift key mapping and open a custom ClickGUI.
+2. Add module registry, settings, and persistence.
+3. Add HUD elements and visual modules.
+4. Build a separate Windows launcher after defining its supported launch flow.
 
-Our goal is to create a lightweight, customizable client with useful features and a clean user interface.
-
-## Current Development
-
-**Version:** 1.0.0 (Development)  
-**Minecraft:** 26.4  
-**Mod Loader:** Fabric  
-**Java:** 25
-
-## Planned Features
-
-- [ ] Custom Knifed HUD
-- [ ] Custom ClickGUI
-- [ ] Right Shift menu keybind
-- [ ] Configurable HUD elements
-- [ ] Draggable HUD elements
-- [ ] Customizable interface colors
-- [ ] Persistent settings
-- [ ] Multiple Minecraft version support
-
-Features are subject to change during development.
-
-## Installation
-
-Installation instructions will be provided once the first release is available.
-
-For now, this repository is intended for development and testing.
-
-## Building from Source
-
-### Requirements
-
-- Java JDK 25
-- IntelliJ IDEA (recommended)
-
-### Clone the repository
-
-```bash
-git clone https://github.com/Kn1fu/Knifed-Client.git
-```
-
-Open the project in IntelliJ IDEA and allow Gradle to synchronize.
-
-### Build the client
-
-Windows:
-
-```powershell
-.\gradlew.bat build
-```
-
-Linux / macOS:
-
-```bash
-./gradlew build
-```
-
-The compiled JAR will be available in:
-
-`build/libs/`
-
-## License
-
-Knifed Client is licensed under the Apache License 2.0.
-
-See [LICENSE](LICENSE) for details.
-
-## Links
-
-- [GitHub Repository](https://github.com/Kn1fu/Knifed-Client)
-
----
-
-<div align="center">
-
-**Knifed Client**
-
-Created by [Kn1fu](https://github.com/Kn1fu)
-
-</div>
+The launcher is intentionally separate from the mod. No proprietary loader source, process injection, or undocumented loader interface is included.

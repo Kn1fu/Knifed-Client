@@ -1,32 +1,99 @@
-# Knifed Client — Minecraft 26.4 starter
+# Knifed Client
 
-A Fabric client-mod foundation for Knifed, using an emerald/forest/earth palette inspired by the owner's Minecraft skin.
+> A fast, clean, and fully customizable client with a modern UI, profiles, and a module system.
 
-## Verified target toolchain (10 Dec 2026)
-- Minecraft Java Edition 26.4
-- Java 25+
-- Fabric Loader 0.20.1
-- Fabric Loom 1.19-SNAPSHOT
-- Gradle 9.8
-- Fabric API 0.169.3+26.4
+<!-- Replace the badges' paths/names with your real ones -->
+![version](https://img.shields.io/badge/version-0.1.0-1ea16d) ![license](https://img.shields.io/badge/license-MIT-2f7559) ![status](https://img.shields.io/badge/status-active-225e46)
 
-Minecraft 26.1+ ships unobfuscated code, so this project uses Mojang's names and does not configure Yarn mappings.
+![Knifed Client preview](docs/screenshots/main.png)
+<!-- GIF: docs/screenshots/demo.gif -->
 
-## Build
-1. Install JDK 25 and Gradle 9.8.
-2. From this folder, run `gradle wrapper --gradle-version 9.8`.
-3. Run `gradlew.bat build` on Windows (or `./gradlew build` on macOS/Linux).
-4. The mod JAR will be in `build/libs/`.
+## Features
 
-## Current implementation
-- Fabric client entrypoint
-- Centralized Knifed skin-inspired color palette
-- Mod metadata for Minecraft 26.4
+- **Redesigned UI**: sidebar navigation, card-based module grid, and a detail panel for quick tweaks
+- **Module system**: toggle, search, and categorize modules in one place
+- **Profiles**: save and swap full configurations in one click
+- **Command palette**: press `Ctrl + K` to jump anywhere or toggle anything
+- **Keybind manager**: bind any module or profile to a key
+- **Theme engine**: ships with the Knife Green theme, with custom accent colors
+- **Import / export**: share configs as a single JSON file
+- **Lightweight**: low overhead and fast startup
 
-## Next milestones
-1. Register a Right Shift key mapping and open a custom ClickGUI.
-2. Add module registry, settings, and persistence.
-3. Add HUD elements and visual modules.
-4. Build a separate Windows launcher after defining its supported launch flow.
+## Install
 
-The launcher is intentionally separate from the mod. No proprietary loader source, process injection, or undocumented loader interface is included.
+### Requirements
+- A supported runtime (fill in: e.g. Java 17+ / Node 18+ / .NET 8)
+- Git
+
+### From a release
+1. Download the latest build from the [Releases](../../releases) page.
+2. Place it in your target folder (fill in).
+3. Launch it.
+
+### From source
+```bash
+git clone https://github.com/Kn1fu/Knifed-Client.git
+cd Knifed-Client
+# build command (fill in), e.g.
+# ./gradlew build   |   npm install && npm run build
+```
+
+## Quick start
+
+1. Launch the client.
+2. Open the **Modules** tab and toggle what you need.
+3. Click a module to adjust its settings in the side panel.
+4. Save everything as a **Profile** so you can switch setups later.
+
+## Usage
+
+| Action | How |
+|---|---|
+| Open the menu | `Right Shift` (configurable) |
+| Command palette | `Ctrl + K` |
+| Toggle a module | Click its card, or use its keybind |
+| Switch profile | Profiles tab, or `/profile <name>` |
+| Export config | Settings → Export |
+
+```text
+/profile load pvp
+/bind <module> <key>
+/theme set knife-green
+```
+
+## Configuration
+
+Config lives in `config/knifed/` (adjust to your real path):
+
+```json
+{
+  "theme": "knife-green",
+  "accent": "#1ea16d",
+  "menuKey": "RIGHT_SHIFT",
+  "activeProfile": "default",
+  "ui": { "compact": false, "animations": true }
+}
+```
+
+## Theme palette
+
+| Role | Color |
+|---|---|
+| Accent | `#1ea16d` |
+| Primary | `#2f7559` |
+| Deep | `#225e46` |
+| Surface | `#121614` |
+| Highlight | `#cfa887` |
+
+## Contributing
+
+1. Fork the repo and create a branch: `git checkout -b feature/my-change`
+2. Make your change and add tests where it makes sense
+3. Follow the existing code style
+4. Open a pull request describing what and why
+
+Bug reports and feature ideas are welcome in [Issues](../../issues).
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE). (Change this if you use a different license.)
